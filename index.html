@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据门户 - 首页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+        
+        /* 顶部导航 */
+        .header {
+            background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+            color: white;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .nav a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .nav a:hover, .nav a.active {
+            color: white;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+        
+        /* 搜索区域 */
+        .search-section {
+            background: white;
+            padding: 32px 24px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #4285f4;
+        }
+        
+        .search-btn {
+            padding: 12px 32px;
+            background: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: #3367d6;
+        }
+        
+        .hot-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            padding: 6px 12px;
+            background: #f0f7ff;
+            color: #4285f4;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tag:hover {
+            background: #4285f4;
+            color: white;
+        }
+        
+        /* 主内容区 */
+        .main-content {
+            max-width: 1400px;
+            margin: 24px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+        }
+        
+        /* 侧边栏 */
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 4px;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background: #f0f7ff;
+            color: #4285f4;
+        }
+        
+        .menu-icon {
+            width: 18px;
+            height: 18px;
+            opacity: 0.7;
+        }
+        
+        /* 内容区 */
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        /* 统计卡片 */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .stat-change {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .stat-change.up {
+            color: #52c41a;
+        }
+        
+        .stat-change.down {
+            color: #ff4d4f;
+        }
+        
+        /* 数据表格 */
+        .data-section {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .section-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #d9d9d9;
+            background: white;
+        }
+        
+        .btn-primary {
+            background: #4285f4;
+            color: white;
+            border-color: #4285f4;
+        }
+        
+        .btn-primary:hover {
+            background: #3367d6;
+        }
+        
+        .btn:hover {
+            border-color: #4285f4;
+            color: #4285f4;
+        }
+        
+        /* 表格 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th {
+            background: #fafafa;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        
+        .data-table tr:hover {
+            background: #fafafa;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        
+        .status-success {
+            background: #f6ffed;
+            color: #52c41a;
+            border: 1px solid #b7eb8f;
+        }
+        
+        .status-warning {
+            background: #fffbe6;
+            color: #faad14;
+            border: 1px solid #ffe58f;
+        }
+        
+        .status-error {
+            background: #fff2f0;
+            color: #ff4d4f;
+            border: 1px solid #ffccc7;
+        }
+        
+        /* 分页 */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        
+        .page-btn {
+            padding: 6px 12px;
+            border: 1px solid #d9d9d9;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .page-btn:hover, .page-btn.active {
+            background: #4285f4;
+            color: white;
+            border-color: #4285f4;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 1200px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+            .nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            数据门户
+        </div>
+        <nav class="nav">
+            <a href="#" class="active">首页</a>
+            <a href="#">数据目录</a>
+            <a href="#">数据服务</a>
+            <a href="#">API管理</a>
+            <a href="#">监控中心</a>
+        </nav>
+        <div class="user-info">
+            <span>杨宇</span>
+            <span>产品部</span>
+        </div>
+    </header>
+
+    <!-- 搜索区域 -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="搜索数据表、API、文档...">
+                <button class="search-btn">搜索</button>
+            </div>
+            <div class="hot-tags">
+                <span style="color: #888; font-size: 13px;">热门搜索：</span>
+                <span class="tag">用户画像</span>
+                <span class="tag">订单数据</span>
+                <span class="tag">实时库存</span>
+                <span class="tag">销售报表</span>
+                <span class="tag">供应链</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主内容 -->
+    <div class="main-content">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-title">数据分类</div>
+            <div class="menu-item active">
+                <span>📊</span>
+                <span>全部数据</span>
+            </div>
+            <div class="menu-item">
+                <span>👤</span>
+                <span>用户数据</span>
+            </div>
+            <div class="menu-item">
+                <span>📦</span>
+                <span>商品数据</span>
+            </div>
+            <div class="menu-item">
+                <span>🛒</span>
+                <span>交易数据</span>
+            </div>
+            <div class="menu-item">
+                <span>📈</span>
+                <span>运营数据</span>
+            </div>
+            <div class="menu-item">
+                <span>🏭</span>
+                <span>供应链数据</span>
+            </div>
+            <div class="menu-item">
+                <span>⚙️</span>
+                <span>系统日志</span>
+            </div>
+        </aside>
+
+        <!-- 内容区 -->
+        <div class="content">
+            <!-- 统计卡片 -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-label">数据表总数</div>
+                    <div class="stat-value">1,284</div>
+                    <div class="stat-change up">
+                        <span>↑</span>
+                        <span>12.5% 较上月</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">API 接口数</div>
+                    <div class="stat-value">386</div>
+                    <div class="stat-change up">
+                        <span>↑</span>
+                        <span>8.3% 较上月</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">今日调用量</div>
+                    <div class="stat-value">2.4M</div>
+                    <div class="stat-change up">
+                        <span>↑</span>
+                        <span>23.1% 较昨日</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">异常任务</div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-change down">
+                        <span>↓</span>
+                        <span>2 较昨日</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据表格 -->
+            <div class="data-section">
+                <div class="section-header">
+                    <h3 class="section-title">热门数据表</h3>
+                    <div class="section-actions">
+                        <button class="btn">导出</button>
+                        <button class="btn btn-primary">+ 新建数据表</button>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>数据表名称</th>
+                            <th>所属分类</th>
+                            <th>数据量</th>
+                            <th>更新时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>用户基础信息表</td>
+                            <td>用户数据</td>
+                            <td>1.2M 条</td>
+                            <td>2026-03-31 10:30</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td><a href="#" style="color: #4285f4;">查看</a></td>
+                        </tr>
+                        <tr>
+                            <td>订单主表</td>
+                            <td>交易数据</td>
+                            <td>8.5M 条</td>
+                            <td>2026-03-31 10:25</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td><a href="#" style="color: #4285f4;">查看</a></td>
+                        </tr>
+                        <tr>
+                            <td>商品SKU表</td>
+                            <td>商品数据</td>
+                            <td>156K 条</td>
+                            <td>2026-03-31 09:00</td>
+                            <td><span class="status-badge status-warning">同步中</span></td>
+                            <td><a href="#" style="color: #4285f4;">查看</a></td>
+                        </tr>
+                        <tr>
+                            <td>实时库存表</td>
+                            <td>供应链数据</td>
+                            <td>89K 条</td>
+                            <td>2026-03-31 10:35</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td><a href="#" style="color: #4285f4;">查看</a></td>
+                        </tr>
+                        <tr>
+                            <td>用户行为日志</td>
+                            <td>运营数据</td>
+                            <td>45M 条</td>
+                            <td>2026-03-31 10:00</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td><a href="#" style="color: #4285f4;">查看</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <button class="page-btn">上一页</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">...</button>
+                    <button class="page-btn">10</button>
+                    <button class="page-btn">下一页</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
