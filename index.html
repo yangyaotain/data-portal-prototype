@@ -5,18 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>数据门户 - 首页</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
             background: #f5f7fa;
             color: #333;
         }
-        
         /* 顶部导航 */
         .header {
             background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
@@ -28,349 +22,128 @@
             justify-content: space-between;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
-        
-        .logo {
-            font-size: 20px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .nav {
-            display: flex;
-            gap: 32px;
-        }
-        
-        .nav a {
-            color: rgba(255,255,255,0.9);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.3s;
-        }
-        
-        .nav a:hover, .nav a.active {
-            color: white;
-        }
-        
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 14px;
-        }
-        
+        .logo { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .nav { display: flex; gap: 32px; }
+        .nav a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .nav a:hover, .nav a.active { color: white; }
+        .user-info { display: flex; align-items: center; gap: 12px; font-size: 14px; }
         /* 搜索区域 */
-        .search-section {
-            background: white;
-            padding: 32px 24px;
-            border-bottom: 1px solid #e8e8e8;
-        }
-        
-        .search-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .search-box {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-        
+        .search-section { background: white; padding: 32px 24px; border-bottom: 1px solid #e8e8e8; }
+        .search-container { max-width: 800px; margin: 0 auto; }
+        .search-box { display: flex; gap: 12px; margin-bottom: 16px; }
         .search-input {
-            flex: 1;
-            padding: 12px 16px;
-            border: 2px solid #e8e8e8;
-            border-radius: 8px;
-            font-size: 14px;
-            transition: border-color 0.3s;
+            flex: 1; padding: 12px 16px; border: 2px solid #e8e8e8; border-radius: 8px;
+            font-size: 14px; transition: border-color 0.3s;
         }
-        
-        .search-input:focus {
-            outline: none;
-            border-color: #4285f4;
-        }
-        
+        .search-input:focus { outline: none; border-color: #4285f4; }
         .search-btn {
-            padding: 12px 32px;
-            background: #4285f4;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            cursor: pointer;
-            transition: background 0.3s;
+            padding: 12px 32px; background: #4285f4; color: white; border: none;
+            border-radius: 8px; font-size: 14px; cursor: pointer; transition: background 0.3s;
         }
-        
-        .search-btn:hover {
-            background: #3367d6;
-        }
-        
-        .hot-tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        
+        .search-btn:hover { background: #3367d6; }
+        .hot-tags { display: flex; gap: 8px; flex-wrap: wrap; }
         .tag {
-            padding: 6px 12px;
-            background: #f0f7ff;
-            color: #4285f4;
-            border-radius: 4px;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.3s;
+            padding: 6px 12px; background: #f0f7ff; color: #4285f4;
+            border-radius: 4px; font-size: 13px; cursor: pointer; transition: all 0.3s;
         }
-        
-        .tag:hover {
-            background: #4285f4;
-            color: white;
-        }
-        
+        .tag:hover { background: #4285f4; color: white; }
         /* 主内容区 */
         .main-content {
-            max-width: 1400px;
-            margin: 24px auto;
-            padding: 0 24px;
-            display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 24px;
+            max-width: 1400px; margin: 24px auto; padding: 0 24px;
+            display: grid; grid-template-columns: 260px 1fr; gap: 24px;
         }
-        
-        /* 侧边栏 */
-        .sidebar {
-            background: white;
-            border-radius: 8px;
-            padding: 20px;
-            height: fit-content;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        /* 侧边栏 - 目录树 */
+        .sidebar { background: white; border-radius: 8px; padding: 20px; height: fit-content; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .sidebar-title { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #f0f0f0; }
+        .tree-item { margin-bottom: 4px; }
+        .tree-header {
+            display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+            border-radius: 6px; cursor: pointer; transition: all 0.3s; font-size: 14px; color: #555;
         }
-        
-        .sidebar-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #f0f0f0;
+        .tree-header:hover, .tree-header.active { background: #f0f7ff; color: #4285f4; }
+        .tree-arrow {
+            width: 16px; height: 16px; transition: transform 0.3s; font-size: 12px; color: #999;
         }
-        
-        .menu-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin-bottom: 4px;
-            font-size: 14px;
-            color: #555;
+        .tree-arrow.expanded { transform: rotate(90deg); }
+        .tree-arrow.leaf { visibility: hidden; }
+        .tree-icon { width: 18px; height: 18px; }
+        .tree-label { flex: 1; }
+        .tree-count {
+            font-size: 12px; color: #999; background: #f5f5f5;
+            padding: 2px 8px; border-radius: 10px;
         }
-        
-        .menu-item:hover, .menu-item.active {
-            background: #f0f7ff;
-            color: #4285f4;
+        .tree-children { margin-left: 24px; display: none; }
+        .tree-children.expanded { display: block; }
+        .tree-child-item {
+            display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+            border-radius: 6px; cursor: pointer; font-size: 13px; color: #666; margin-bottom: 4px;
         }
-        
-        .menu-icon {
-            width: 18px;
-            height: 18px;
-            opacity: 0.7;
-        }
-        
+        .tree-child-item:hover, .tree-child-item.active { background: #f0f7ff; color: #4285f4; }
         /* 内容区 */
-        .content {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-        
-        /* 统计卡片 */
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-        
+        .content { display: flex; flex-direction: column; gap: 24px; }
+        /* 统计卡片 - 5列 */
+        .stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
         .stat-card {
-            background: white;
-            padding: 24px;
-            border-radius: 8px;
+            background: white; padding: 20px; border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
-        
-        .stat-label {
-            font-size: 13px;
-            color: #888;
-            margin-bottom: 8px;
-        }
-        
-        .stat-value {
-            font-size: 28px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 8px;
-        }
-        
-        .stat-change {
-            font-size: 12px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        
-        .stat-change.up {
-            color: #52c41a;
-        }
-        
-        .stat-change.down {
-            color: #ff4d4f;
-        }
-        
+        .stat-label { font-size: 13px; color: #888; margin-bottom: 8px; }
+        .stat-value { font-size: 24px; font-weight: 600; color: #333; margin-bottom: 8px; }
+        .stat-change { font-size: 12px; display: flex; align-items: center; gap: 4px; }
+        .stat-change.up { color: #52c41a; }
+        .stat-change.down { color: #ff4d4f; }
         /* 数据表格 */
         .data-section {
-            background: white;
-            border-radius: 8px;
-            padding: 24px;
+            background: white; border-radius: 8px; padding: 24px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
-        
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        
-        .section-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
-        }
-        
-        .section-actions {
-            display: flex;
-            gap: 12px;
-        }
-        
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .section-title { font-size: 16px; font-weight: 600; color: #333; }
+        .section-actions { display: flex; gap: 12px; }
         .btn {
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 1px solid #d9d9d9;
-            background: white;
+            padding: 8px 16px; border-radius: 6px; font-size: 13px;
+            cursor: pointer; transition: all 0.3s; border: 1px solid #d9d9d9; background: white;
         }
-        
-        .btn-primary {
-            background: #4285f4;
-            color: white;
-            border-color: #4285f4;
-        }
-        
-        .btn-primary:hover {
-            background: #3367d6;
-        }
-        
-        .btn:hover {
-            border-color: #4285f4;
-            color: #4285f4;
-        }
-        
+        .btn-primary { background: #4285f4; color: white; border-color: #4285f4; }
+        .btn-primary:hover { background: #3367d6; }
+        .btn:hover { border-color: #4285f4; color: #4285f4; }
         /* 表格 */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        
+        .data-table { width: 100%; border-collapse: collapse; }
         .data-table th {
-            background: #fafafa;
-            padding: 12px 16px;
-            text-align: left;
-            font-size: 13px;
-            font-weight: 600;
-            color: #666;
-            border-bottom: 1px solid #f0f0f0;
+            background: #fafafa; padding: 12px 16px; text-align: left;
+            font-size: 13px; font-weight: 600; color: #666; border-bottom: 1px solid #f0f0f0;
         }
-        
-        .data-table td {
-            padding: 16px;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 14px;
-        }
-        
-        .data-table tr:hover {
-            background: #fafafa;
-        }
-        
+        .data-table td { padding: 16px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+        .data-table tr:hover { background: #fafafa; }
         .status-badge {
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-size: 12px;
-            display: inline-block;
+            padding: 4px 12px; border-radius: 4px; font-size: 12px; display: inline-block;
         }
-        
-        .status-success {
-            background: #f6ffed;
-            color: #52c41a;
-            border: 1px solid #b7eb8f;
+        .status-success { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
+        .status-warning { background: #fffbe6; color: #faad14; border: 1px solid #ffe58f; }
+        .status-error { background: #fff2f0; color: #ff4d4f; border: 1px solid #ffccc7; }
+        .action-btns { display: flex; gap: 8px; }
+        .action-btn {
+            padding: 4px 12px; border-radius: 4px; font-size: 12px;
+            cursor: pointer; transition: all 0.3s; border: 1px solid #d9d9d9; background: white;
         }
-        
-        .status-warning {
-            background: #fffbe6;
-            color: #faad14;
-            border: 1px solid #ffe58f;
-        }
-        
-        .status-error {
-            background: #fff2f0;
-            color: #ff4d4f;
-            border: 1px solid #ffccc7;
-        }
-        
+        .action-btn:hover { border-color: #4285f4; color: #4285f4; }
+        .action-btn.primary { background: #4285f4; color: white; border-color: #4285f4; }
+        .action-btn.primary:hover { background: #3367d6; }
         /* 分页 */
-        .pagination {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-            margin-top: 20px;
-        }
-        
+        .pagination { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
         .page-btn {
-            padding: 6px 12px;
-            border: 1px solid #d9d9d9;
-            background: white;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 13px;
+            padding: 6px 12px; border: 1px solid #d9d9d9; background: white;
+            border-radius: 4px; cursor: pointer; font-size: 13px;
         }
-        
-        .page-btn:hover, .page-btn.active {
-            background: #4285f4;
-            color: white;
-            border-color: #4285f4;
-        }
-        
+        .page-btn:hover, .page-btn.active { background: #4285f4; color: white; border-color: #4285f4; }
         /* 响应式 */
         @media (max-width: 1200px) {
-            .stats-row {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .stats-row { grid-template-columns: repeat(3, 1fr); }
         }
-        
         @media (max-width: 768px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-            .stats-row {
-                grid-template-columns: 1fr;
-            }
-            .nav {
-                display: none;
-            }
+            .main-content { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: 1fr; }
+            .nav { display: none; }
         }
     </style>
 </head>
@@ -384,7 +157,7 @@
             数据门户
         </div>
         <nav class="nav">
-            <a href="#" class="active">首页</a>
+            <a href="index.html" class="active">首页</a>
             <a href="#">数据目录</a>
             <a href="#">数据服务</a>
             <a href="#">API管理</a>
@@ -416,74 +189,153 @@
 
     <!-- 主内容 -->
     <div class="main-content">
-        <!-- 侧边栏 -->
+        <!-- 侧边栏 - 目录树 -->
         <aside class="sidebar">
             <div class="sidebar-title">数据分类</div>
-            <div class="menu-item active">
-                <span>📊</span>
-                <span>全部数据</span>
+            
+            <div class="tree-item">
+                <div class="tree-header active" onclick="toggleTree(this)">
+                    <span class="tree-arrow">▶</span>
+                    <span class="tree-icon">📊</span>
+                    <span class="tree-label">全部数据</span>
+                    <span class="tree-count">1,284</span>
+                </div>
+                <div class="tree-children expanded">
+                    <div class="tree-child-item active">
+                        <span>📁</span> 用户数据 <span style="margin-left:auto;color:#999;font-size:12px;">128</span>
+                    </div>
+                    <div class="tree-child-item">
+                        <span>📁</span> 商品数据 <span style="margin-left:auto;color:#999;font-size:12px;">256</span>
+                    </div>
+                    <div class="tree-child-item">
+                        <span>📁</span> 交易数据 <span style="margin-left:auto;color:#999;font-size:12px;">312</span>
+                    </div>
+                    <div class="tree-child-item">
+                        <span>📁</span> 运营数据 <span style="margin-left:auto;color:#999;font-size:12px;">198</span>
+                    </div>
+                    <div class="tree-child-item">
+                        <span>📁</span> 供应链数据 <span style="margin-left:auto;color:#999;font-size:12px;">156</span>
+                    </div>
+                    <div class="tree-child-item">
+                        <span>📁</span> 系统日志 <span style="margin-left:auto;color:#999;font-size:12px;">234</span>
+                    </div>
+                </div>
             </div>
-            <div class="menu-item">
-                <span>👤</span>
-                <span>用户数据</span>
+
+            <div class="tree-item">
+                <div class="tree-header" onclick="toggleTree(this)">
+                    <span class="tree-arrow">▶</span>
+                    <span class="tree-icon">👤</span>
+                    <span class="tree-label">用户数据</span>
+                    <span class="tree-count">128</span>
+                </div>
+                <div class="tree-children">
+                    <div class="tree-child-item"><span>📄</span> 用户基础信息 <span style="margin-left:auto;color:#999;font-size:12px;">45</span></div>
+                    <div class="tree-child-item"><span>📄</span> 用户行为日志 <span style="margin-left:auto;color:#999;font-size:12px;">38</span></div>
+                    <div class="tree-child-item"><span>📄</span> 用户画像标签 <span style="margin-left:auto;color:#999;font-size:12px;">25</span></div>
+                    <div class="tree-child-item"><span>📄</span> 会员等级 <span style="margin-left:auto;color:#999;font-size:12px;">20</span></div>
+                </div>
             </div>
-            <div class="menu-item">
-                <span>📦</span>
-                <span>商品数据</span>
+
+            <div class="tree-item">
+                <div class="tree-header" onclick="toggleTree(this)">
+                    <span class="tree-arrow">▶</span>
+                    <span class="tree-icon">📦</span>
+                    <span class="tree-label">商品数据</span>
+                    <span class="tree-count">256</span>
+                </div>
+                <div class="tree-children">
+                    <div class="tree-child-item"><span>📄</span> 商品主数据 <span style="margin-left:auto;color:#999;font-size:12px;">120</span></div>
+                    <div class="tree-child-item"><span>📄</span> SKU规格 <span style="margin-left:auto;color:#999;font-size:12px;">86</span></div>
+                    <div class="tree-child-item"><span>📄</span> 类目属性 <span style="margin-left:auto;color:#999;font-size:12px;">50</span></div>
+                </div>
             </div>
-            <div class="menu-item">
-                <span>🛒</span>
-                <span>交易数据</span>
+
+            <div class="tree-item">
+                <div class="tree-header" onclick="toggleTree(this)">
+                    <span class="tree-arrow">▶</span>
+                    <span class="tree-icon">🛒</span>
+                    <span class="tree-label">交易数据</span>
+                    <span class="tree-count">312</span>
+                </div>
+                <div class="tree-children">
+                    <div class="tree-child-item"><span>📄</span> 订单主表 <span style="margin-left:auto;color:#999;font-size:12px;">156</span></div>
+                    <div class="tree-child-item"><span>📄</span> 订单明细 <span style="margin-left:auto;color:#999;font-size:12px;">98</span></div>
+                    <div class="tree-child-item"><span>📄</span> 支付流水 <span style="margin-left:auto;color:#999;font-size:12px;">58</span></div>
+                </div>
             </div>
-            <div class="menu-item">
-                <span>📈</span>
-                <span>运营数据</span>
+
+            <div class="tree-item">
+                <div class="tree-header" onclick="toggleTree(this)">
+                    <span class="tree-arrow">▶</span>
+                    <span class="tree-icon">📈</span>
+                    <span class="tree-label">运营数据</span>
+                    <span class="tree-count">198</span>
+                </div>
+                <div class="tree-children">
+                    <div class="tree-child-item"><span>📄</span> 活动数据 <span style="margin-left:auto;color:#999;font-size:12px;">88</span></div>
+                    <div class="tree-child-item"><span>📄</span> 流量统计 <span style="margin-left:auto;color:#999;font-size:12px;">65</span></div>
+                    <div class="tree-child-item"><span>📄</span> 转化漏斗 <span style="margin-left:auto;color:#999;font-size:12px;">45</span></div>
+                </div>
             </div>
-            <div class="menu-item">
-                <span>🏭</span>
-                <span>供应链数据</span>
+
+            <div class="tree-item">
+                <div class="tree-header" onclick="toggleTree(this)">
+                    <span class="tree-arrow">▶</span>
+                    <span class="tree-icon">🏭</span>
+                    <span class="tree-label">供应链数据</span>
+                    <span class="tree-count">156</span>
+                </div>
+                <div class="tree-children">
+                    <div class="tree-child-item"><span>📄</span> 库存数据 <span style="margin-left:auto;color:#999;font-size:12px;">78</span></div>
+                    <div class="tree-child-item"><span>📄</span> 采购数据 <span style="margin-left:auto;color:#999;font-size:12px;">45</span></div>
+                    <div class="tree-child-item"><span>📄</span> 物流跟踪 <span style="margin-left:auto;color:#999;font-size:12px;">33</span></div>
+                </div>
             </div>
-            <div class="menu-item">
-                <span>⚙️</span>
-                <span>系统日志</span>
+
+            <div class="tree-item">
+                <div class="tree-header" onclick="toggleTree(this)">
+                    <span class="tree-arrow">▶</span>
+                    <span class="tree-icon">⚙️</span>
+                    <span class="tree-label">系统日志</span>
+                    <span class="tree-count">234</span>
+                </div>
+                <div class="tree-children">
+                    <div class="tree-child-item"><span>📄</span> 访问日志 <span style="margin-left:auto;color:#999;font-size:12px;">120</span></div>
+                    <div class="tree-child-item"><span>📄</span> 错误日志 <span style="margin-left:auto;color:#999;font-size:12px;">68</span></div>
+                    <div class="tree-child-item"><span>📄</span> 操作审计 <span style="margin-left:auto;color:#999;font-size:12px;">46</span></div>
+                </div>
             </div>
         </aside>
 
         <!-- 内容区 -->
         <div class="content">
-            <!-- 统计卡片 -->
+            <!-- 统计卡片 - 5个指标 -->
             <div class="stats-row">
                 <div class="stat-card">
                     <div class="stat-label">数据表总数</div>
                     <div class="stat-value">1,284</div>
-                    <div class="stat-change up">
-                        <span>↑</span>
-                        <span>12.5% 较上月</span>
-                    </div>
+                    <div class="stat-change up"><span>↑</span><span>12.5% 较上月</span></div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">API 接口数</div>
                     <div class="stat-value">386</div>
-                    <div class="stat-change up">
-                        <span>↑</span>
-                        <span>8.3% 较上月</span>
-                    </div>
+                    <div class="stat-change up"><span>↑</span><span>8.3% 较上月</span></div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">今日调用量</div>
                     <div class="stat-value">2.4M</div>
-                    <div class="stat-change up">
-                        <span>↑</span>
-                        <span>23.1% 较昨日</span>
-                    </div>
+                    <div class="stat-change up"><span>↑</span><span>23.1% 较昨日</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">项目总数</div>
+                    <div class="stat-value">42</div>
+                    <div class="stat-change up"><span>↑</span><span>5 新增</span></div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">异常任务</div>
                     <div class="stat-value">3</div>
-                    <div class="stat-change down">
-                        <span>↓</span>
-                        <span>2 较昨日</span>
-                    </div>
+                    <div class="stat-change down"><span>↓</span><span>2 较昨日</span></div>
                 </div>
             </div>
 
@@ -514,7 +366,12 @@
                             <td>1.2M 条</td>
                             <td>2026-03-31 10:30</td>
                             <td><span class="status-badge status-success">正常</span></td>
-                            <td><a href="#" style="color: #4285f4;">查看</a></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn primary" onclick="location.href='detail.html?id=1'">查看详情</button>
+                                    <button class="action-btn">API</button>
+                                </div>
+                            </td>
                         </tr>
                         <tr>
                             <td>订单主表</td>
@@ -522,7 +379,12 @@
                             <td>8.5M 条</td>
                             <td>2026-03-31 10:25</td>
                             <td><span class="status-badge status-success">正常</span></td>
-                            <td><a href="#" style="color: #4285f4;">查看</a></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn primary" onclick="location.href='detail.html?id=2'">查看详情</button>
+                                    <button class="action-btn">API</button>
+                                </div>
+                            </td>
                         </tr>
                         <tr>
                             <td>商品SKU表</td>
@@ -530,7 +392,12 @@
                             <td>156K 条</td>
                             <td>2026-03-31 09:00</td>
                             <td><span class="status-badge status-warning">同步中</span></td>
-                            <td><a href="#" style="color: #4285f4;">查看</a></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn primary" onclick="location.href='detail.html?id=3'">查看详情</button>
+                                    <button class="action-btn">API</button>
+                                </div>
+                            </td>
                         </tr>
                         <tr>
                             <td>实时库存表</td>
@@ -538,7 +405,12 @@
                             <td>89K 条</td>
                             <td>2026-03-31 10:35</td>
                             <td><span class="status-badge status-success">正常</span></td>
-                            <td><a href="#" style="color: #4285f4;">查看</a></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn primary" onclick="location.href='detail.html?id=4'">查看详情</button>
+                                    <button class="action-btn">API</button>
+                                </div>
+                            </td>
                         </tr>
                         <tr>
                             <td>用户行为日志</td>
@@ -546,7 +418,12 @@
                             <td>45M 条</td>
                             <td>2026-03-31 10:00</td>
                             <td><span class="status-badge status-success">正常</span></td>
-                            <td><a href="#" style="color: #4285f4;">查看</a></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn primary" onclick="location.href='detail.html?id=5'">查看详情</button>
+                                    <button class="action-btn">API</button>
+                                </div>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -562,5 +439,16 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function toggleTree(element) {
+            const arrow = element.querySelector('.tree-arrow');
+            const children = element.nextElementSibling;
+            if (children && children.classList.contains('tree-children')) {
+                arrow.classList.toggle('expanded');
+                children.classList.toggle('expanded');
+            }
+        }
+    </script>
 </body>
 </html>

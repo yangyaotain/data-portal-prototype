@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据表详情 - 数据门户</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+        /* 顶部导航 */
+        .header {
+            background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+            color: white;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .nav { display: flex; gap: 32px; }
+        .nav a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .nav a:hover, .nav a.active { color: white; }
+        .user-info { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+        /* 面包屑 */
+        .breadcrumb {
+            background: white;
+            padding: 16px 24px;
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 14px;
+            color: #666;
+        }
+        .breadcrumb a { color: #4285f4; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span { margin: 0 8px; color: #ccc; }
+        /* 主内容 */
+        .main-content {
+            max-width: 1400px; margin: 24px auto; padding: 0 24px;
+        }
+        /* 页面标题区 */
+        .page-header {
+            background: white; border-radius: 8px; padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 24px;
+        }
+        .header-top {
+            display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;
+        }
+        .title-section { flex: 1; }
+        .page-title { font-size: 24px; font-weight: 600; color: #333; margin-bottom: 12px; }
+        .page-meta {
+            display: flex; gap: 24px; font-size: 14px; color: #666;
+        }
+        .meta-item { display: flex; align-items: center; gap: 6px; }
+        .status-badge {
+            padding: 4px 12px; border-radius: 4px; font-size: 12px; display: inline-block;
+        }
+        .status-success { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
+        .header-actions { display: flex; gap: 12px; }
+        .btn {
+            padding: 10px 20px; border-radius: 6px; font-size: 14px;
+            cursor: pointer; transition: all 0.3s; border: 1px solid #d9d9d9; background: white;
+        }
+        .btn:hover { border-color: #4285f4; color: #4285f4; }
+        .btn-primary { background: #4285f4; color: white; border-color: #4285f4; }
+        .btn-primary:hover { background: #3367d6; }
+        .btn-danger { background: #ff4d4f; color: white; border-color: #ff4d4f; }
+        .btn-danger:hover { background: #ff7875; }
+        /* 标签页 */
+        .tabs {
+            display: flex; gap: 4px; border-bottom: 2px solid #f0f0f0;
+        }
+        .tab {
+            padding: 12px 24px; font-size: 14px; color: #666; cursor: pointer;
+            border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.3s;
+        }
+        .tab:hover { color: #4285f4; }
+        .tab.active { color: #4285f4; border-bottom-color: #4285f4; font-weight: 500; }
+        /* 内容卡片 */
+        .content-card {
+            background: white; border-radius: 8px; padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 24px;
+        }
+        .card-title {
+            font-size: 16px; font-weight: 600; color: #333;
+            margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #f0f0f0;
+        }
+        /* 信息网格 */
+        .info-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+        }
+        .info-item { display: flex; flex-direction: column; gap: 6px; }
+        .info-label { font-size: 13px; color: #888; }
+        .info-value { font-size: 14px; color: #333; font-weight: 500; }
+        /* 字段列表 */
+        .field-table { width: 100%; border-collapse: collapse; }
+        .field-table th {
+            background: #fafafa; padding: 12px 16px; text-align: left;
+            font-size: 13px; font-weight: 600; color: #666; border-bottom: 1px solid #f0f0f0;
+        }
+        .field-table td { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+        .field-table tr:hover { background: #fafafa; }
+        .field-type { 
+            padding: 2px 8px; background: #e6f7ff; color: #1890ff; 
+            border-radius: 4px; font-size: 12px; font-family: monospace;
+        }
+        .field-pk { 
+            padding: 2px 8px; background: #fff7e6; color: #fa8c16; 
+            border-radius: 4px; font-size: 12px; margin-left: 8px;
+        }
+        .field-required { color: #ff4d4f; margin-left: 4px; }
+        /* 数据预览 */
+        .preview-toolbar {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+        }
+        .toolbar-left { display: flex; gap: 12px; align-items: center; }
+        .toolbar-right { display: flex; gap: 8px; }
+        .search-box {
+            padding: 8px 12px; border: 1px solid #d9d9d9; border-radius: 4px;
+            font-size: 13px; width: 240px;
+        }
+        .search-box:focus { outline: none; border-color: #4285f4; }
+        .data-preview-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .data-preview-table th {
+            background: #fafafa; padding: 10px 12px; text-align: left;
+            font-weight: 600; color: #666; border-bottom: 1px solid #f0f0f0;
+            white-space: nowrap;
+        }
+        .data-preview-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; color: #333; }
+        .data-preview-table tr:hover { background: #fafafa; }
+        .cell-text { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        /* 分页 */
+        .pagination { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+        .page-btn {
+            padding: 6px 12px; border: 1px solid #d9d9d9; background: white;
+            border-radius: 4px; cursor: pointer; font-size: 13px;
+        }
+        .page-btn:hover, .page-btn.active { background: #4285f4; color: white; border-color: #4285f4; }
+        /* 统计卡片 */
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+        .stat-card {
+            background: white; padding: 20px; border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .stat-label { font-size: 13px; color: #888; margin-bottom: 8px; }
+        .stat-value { font-size: 24px; font-weight: 600; color: #333; margin-bottom: 8px; }
+        .stat-desc { font-size: 12px; color: #999; }
+        /* 响应式 */
+        @media (max-width: 1200px) {
+            .info-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: 1fr; }
+            .header-top { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo" onclick="location.href='index.html'">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            数据门户
+        </div>
+        <nav class="nav">
+            <a href="index.html">首页</a>
+            <a href="#" class="active">数据目录</a>
+            <a href="#">数据服务</a>
+            <a href="#">API管理</a>
+            <a href="#">监控中心</a>
+        </nav>
+        <div class="user-info">
+            <span>杨宇</span>
+            <span>产品部</span>
+        </div>
+    </header>
+
+    <!-- 面包屑 -->
+    <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <a href="index.html">数据目录</a>
+        <span>/</span>
+        <span>用户基础信息表</span>
+    </div>
+
+    <!-- 主内容 -->
+    <div class="main-content">
+        <!-- 统计卡片 -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-label">总记录数</div>
+                <div class="stat-value">1,245,678</div>
+                <div class="stat-desc">较昨日 +1,234</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">今日新增</div>
+                <div class="stat-value">1,234</div>
+                <div class="stat-desc">较昨日 +12.5%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">存储大小</div>
+                <div class="stat-value">2.4 GB</div>
+                <div class="stat-desc">压缩率 65%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">最后更新</div>
+                <div class="stat-value">10:30</div>
+                <div class="stat-desc">2026-03-31</div>
+            </div>
+        </div>
+
+        <!-- 页面标题区 -->
+        <div class="page-header">
+            <div class="header-top">
+                <div class="title-section">
+                    <h1 class="page-title">用户基础信息表 <span class="status-badge status-success">正常</span></h1>
+                    <div class="page-meta">
+                        <div class="meta-item">📁 用户数据</div>
+                        <div class="meta-item">👤 创建人：张三</div>
+                        <div class="meta-item">📅 创建时间：2025-01-15</div>
+                        <div class="meta-item">🔄 更新频率：实时</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn">编辑</button>
+                    <button class="btn">导出数据</button>
+                    <button class="btn btn-primary">API 文档</button>
+                </div>
+            </div>
+            <div class="tabs">
+                <div class="tab active">基本信息</div>
+                <div class="tab">字段定义</div>
+                <div class="tab">数据预览</div>
+                <div class="tab">血缘关系</div>
+                <div class="tab">变更历史</div>
+                <div class="tab">权限管理</div>
+            </div>
+        </div>
+
+        <!-- 基本信息 -->
+        <div class="content-card">
+            <div class="card-title">基本信息</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">数据表名称</div>
+                    <div class="info-value">user_basic_info</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">中文名称</div>
+                    <div class="info-value">用户基础信息表</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">所属数据库</div>
+                    <div class="info-value">user_center_db</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">数据分层</div>
+                    <div class="info-value">DWD - 明细数据层</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">存储引擎</div>
+                    <div class="info-value">InnoDB</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">字符集</div>
+                    <div class="info-value">UTF-8</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">表描述</div>
+                    <div class="info-value">存储用户注册、登录、基础属性等核心信息</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">业务负责人</div>
+                    <div class="info-value">李四（用户中心）</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">技术负责人</div>
+                    <div class="info-value">王五（数据平台）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 字段定义 -->
+        <div class="content-card">
+            <div class="card-title">字段定义（共 12 个字段）</div>
+            <table class="field-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>字段名</th>
+                        <th>字段类型</th>
+                        <th>是否必填</th>
+                        <th>默认值</th>
+                        <th>字段描述</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>user_id <span class="field-pk">PK</span></td>
+                        <td><span class="field-type">BIGINT</span></td>
+                        <td><span class="field-required">*</span> 是</td>
+                        <td>自增</td>
+                        <td>用户唯一标识</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>username</td>
+                        <td><span class="field-type">VARCHAR(64)</span></td>
+                        <td><span class="field-required">*</span> 是</td>
+                        <td>-</td>
+                        <td>用户名</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>email</td>
+                        <td><span class="field-type">VARCHAR(128)</span></td>
+                        <td>否</td>
+                        <td>NULL</td>
+                        <td>邮箱地址</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>phone</td>
+                        <td><span class="field-type">VARCHAR(20)</span></td>
+                        <td>否</td>
+                        <td>NULL</td>
+                        <td>手机号</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>nickname</td>
+                        <td><span class="field-type">VARCHAR(64)</span></td>
+                        <td>否</td>
+                        <td>NULL</td>
+                        <td>昵称</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>avatar_url</td>
+                        <td><span class="field-type">VARCHAR(512)</span></td>
+                        <td>否</td>
+                        <td>NULL</td>
+                        <td>头像URL</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>gender</td>
+                        <td><span class="field-type">TINYINT</span></td>
+                        <td>否</td>
+                        <td>0</td>
+                        <td>性别：0-未知 1-男 2-女</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>birthday</td>
+                        <td><span class="field-type">DATE</span></td>
+                        <td>否</td>
+                        <td>NULL</td>
+                        <td>生日</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>status</td>
+                        <td><span class="field-type">TINYINT</span></td>
+                        <td><span class="field-required">*</span> 是</td>
+                        <td>1</td>
+                        <td>状态：0-禁用 1-正常 2-注销</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>register_time</td>
+                        <td><span class="field-type">DATETIME</span></td>
+                        <td><span class="field-required">*</span> 是</td>
+                        <td>CURRENT_TIMESTAMP</td>
+                        <td>注册时间</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>last_login_time</td>
+                        <td><span class="field-type">DATETIME</span></td>
+                        <td>否</td>
+                        <td>NULL</td>
+                        <td>最后登录时间</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>update_time</td>
+                        <td><span class="field-type">DATETIME</span></td>
+                        <td><span class="field-required">*</span> 是</td>
+                        <td>CURRENT_TIMESTAMP</td>
+                        <td>更新时间</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 数据预览 -->
+        <div class="content-card">
+            <div class="card-title">数据预览（前 10 条）</div>
+            <div class="preview-toolbar">
+                <div class="toolbar-left">
+                    <input type="text" class="search-box" placeholder="搜索数据...">
+                    <span style="font-size: 13px; color: #888;">共 1,245,678 条记录</span>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn">刷新</button>
+                    <button class="btn">导出</button>
+                </div>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="data-preview-table">
+                    <thead>
+                        <tr>
+                            <th>user_id</th>
+                            <th>username</th>
+                            <th>email</th>
+                            <th>phone</th>
+                            <th>nickname</th>
+                            <th>gender</th>
+                            <th>status</th>
+                            <th>register_time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10000001</td>
+                            <td>zhangsan001</td>
+                            <td>zhangsan@example.com</td>
+                            <td>138****1234</td>
+                            <td>张三</td>
+                            <td>男</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td>2025-01-15 09:23:45</td>
+                        </tr>
+                        <tr>
+                            <td>10000002</td>
+                            <td>lisi2024</td>
+                            <td>lisi@example.com</td>
+                            <td>139****5678</td>
+                            <td>李四</td>
+                            <td>女</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td>2025-01-16 14:32:18</td>
+                        </tr>
+                        <tr>
+                            <td>10000003</td>
+                            <td>wangwu88</td>
+                            <td>wangwu@example.com</td>
+                            <td>137****9012</td>
+                            <td>王五</td>
+                            <td>男</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td>2025-01-18 11:45:33</td>
+                        </tr>
+                        <tr>
+                            <td>10000004</td>
+                            <td>zhaoliu_dev</td>
+                            <td>zhaoliu@example.com</td>
+                            <td>136****3456</td>
+                            <td>赵六</td>
+                            <td>女</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td>2025-02-01 16:20:07</td>
+                        </tr>
+                        <tr>
+                            <td>10000005</td>
+                            <td>chenqi_pm</td>
+                            <td>chenqi@example.com</td>
+                            <td>135****7890</td>
+                            <td>陈七</td>
+                            <td>男</td>
+                            <td><span class="status-badge status-warning">禁用</span></td>
+                            <td>2025-02-10 08:15:22</td>
+                        </tr>
+                        <tr>
+                            <td>10000006</td>
+                            <td>yangyaotain</td>
+                            <td>yangyu@aotian.com</td>
+                            <td>138****0001</td>
+                            <td>杨宇</td>
+                            <td>男</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td>2025-03-01 10:00:00</td>
+                        </tr>
+                        <tr>
+                            <td>10000007</td>
+                            <td>xiaoming_dev</td>
+                            <td>xiaoming@example.com</td>
+                            <td>134****2222</td>
+                            <td>小明</td>
+                            <td>男</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td>2025-03-05 13:45:30</td>
+                        </tr>
+                        <tr>
+                            <td>10000008</td>
+                            <td>xiaohong_ui</td>
+                            <td>xiaohong@example.com</td>
+                            <td>133****3333</td>
+                            <td>小红</td>
+                            <td>女</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td>2025-03-10 09:12:44</td>
+                        </tr>
+                        <tr>
+                            <td>10000009</td>
+                            <td>test_user_01</td>
+                            <td>test01@example.com</td>
+                            <td>132****4444</td>
+                            <td>测试用户</td>
+                            <td>-</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td>2025-03-15 15:30:12</td>
+                        </tr>
+                        <tr>
+                            <td>10000010</td>
+                            <td>admin_system</td>
+                            <td>admin@aotian.com</td>
+                            <td>131****5555</td>
+                            <td>系统管理员</td>
+                            <td>-</td>
+                            <td><span class="status-badge status-success">正常</span></td>
+                            <td>2025-03-20 11:11:11</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <button class="page-btn">上一页</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">...</button>
+                <button class="page-btn">124568</button>
+                <button class="page-btn">下一页</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
